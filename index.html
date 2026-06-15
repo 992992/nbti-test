@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="发疯版NBTI人格测试 — 测测你的发疯人格类型，16种疯格等你来认领！">
+  <title>发疯版NBTI — 测测你的疯格</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤪</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 背景噪点层 -->
+  <div class="noise-overlay"></div>
+  <!-- 背景装饰光晕 -->
+  <div class="bg-glow bg-glow-left"></div>
+  <div class="bg-glow bg-glow-right"></div>
+
+  <div class="app-container">
+
+    <!-- ====== 欢迎页 ====== -->
+    <section id="welcome" class="view active">
+      <div class="welcome-content">
+        <div class="logo-area">
+          <div class="logo-emoji">🤪</div>
+          <h1 class="main-title">
+            <span class="title-crazy">发疯版</span>
+            <span class="title-nbti">NBTI</span>
+          </h1>
+          <p class="subtitle">人格疯格测试</p>
+        </div>
+
+        <div class="welcome-tags">
+          <span class="tag tag-pink">16种疯格</span>
+          <span class="tag tag-cyan">40道灵魂拷问</span>
+          <span class="tag tag-yellow">3分钟确诊</span>
+          <span class="tag tag-purple">100%不靠谱</span>
+        </div>
+
+        <p class="welcome-desc">
+          不是MBTI做不起，而是NBTI更有性价比。<br>
+          测测你的发疯人格类型，找到属于你的疯格标签。<br>
+          <span class="desc-note">⚠️ 本测试仅供娱乐，认真你就输了 ⚠️</span>
+        </p>
+
+        <button id="btn-start" class="btn-start">
+          <span class="btn-start-text">开始发疯</span>
+          <span class="btn-start-glitch">开始发疯</span>
+        </button>
+
+        <p class="view-types-link">
+          <button id="btn-view-types" class="btn-view-types">📖 查看全部16种疯格介绍</button>
+        </p>
+
+        <p class="test-count">已有 <span id="fake-count">13,847,291</span> 人确诊疯格</p>
+      </div>
+    </section>
+
+    <!-- ====== 16型总览页 ====== -->
+    <section id="types-view" class="view">
+      <div class="types-content">
+        <div class="types-header">
+          <button id="btn-types-back" class="btn-back">← 返回首页</button>
+          <h2 class="types-title">🤪 全部16种疯格一览</h2>
+          <p class="types-sub">测之前先逛逛，看看有没有你的"梦中情疯"</p>
+        </div>
+        <div class="types-grid" id="types-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====== 答题页 ====== -->
+    <section id="quiz" class="view">
+      <div class="quiz-header">
+        <div class="progress-wrap">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <span class="progress-text" id="progress-text">1 / 24</span>
+        </div>
+      </div>
+
+      <div class="quiz-card-wrap">
+        <div class="quiz-card" id="quiz-card">
+          <div class="card-dimension" id="card-dimension"></div>
+          <div class="card-number" id="card-number"></div>
+          <h2 class="card-question" id="card-question"></h2>
+          <div class="card-options" id="card-options"></div>
+          <div class="confirm-wrap" id="confirm-wrap" style="display:none;">
+            <button id="btn-confirm" class="btn-confirm">确认答案 →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-nav">
+        <button id="btn-prev" class="btn-nav btn-prev" disabled>
+          ← 上一题
+        </button>
+        <button id="btn-skip" class="btn-nav btn-skip">
+          跳过 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ====== 分析中加载页 ====== -->
+    <section id="loading" class="view">
+      <div class="loading-content">
+        <div class="loading-spinner">
+          <span class="spinner-dot"></span>
+          <span class="spinner-dot"></span>
+          <span class="spinner-dot"></span>
+        </div>
+        <p class="loading-text" id="loading-text">正在分析你的疯格...</p>
+        <p class="loading-sub">请稍候，AI正在努力理解你的精神状态</p>
+      </div>
+    </section>
+
+    <!-- ====== 结果页 ====== -->
+    <section id="result" class="view">
+      <div class="result-content">
+        <div class="result-header">
+          <div class="result-emoji" id="result-emoji">🤪</div>
+          <div class="result-code" id="result-code">WSCJ</div>
+          <h2 class="result-name" id="result-name">街疯</h2>
+          <p class="result-subtitle" id="result-subtitle">街头发疯艺术家</p>
+        </div>
+
+        <div class="result-card">
+          <p class="result-desc" id="result-desc"></p>
+          <div class="result-traits" id="result-traits"></div>
+        </div>
+
+        <div class="result-chart">
+          <h3 class="chart-title">📊 四维疯格仪表盘</h3>
+          <div class="chart-bars" id="chart-bars"></div>
+        </div>
+
+        <div class="result-detail" id="result-detail">
+          <h3 class="detail-title">📋 维度得分明细</h3>
+          <div class="detail-list" id="detail-list"></div>
+        </div>
+
+        <div class="result-advice" id="result-advice"></div>
+
+        <div class="result-actions">
+          <button id="btn-retry" class="btn-action btn-retry">🔄 重新测试</button>
+          <button id="btn-share" class="btn-action btn-share">📋 复制结果</button>
+        </div>
+
+        <div class="result-footer">
+          <p class="share-hint">把结果分享给你的疯批朋友，看看他们是什么疯格 👀</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 页脚 ====== -->
+    <footer class="app-footer">
+      <p>🤪 发疯版NBTI · 纯属娱乐 · 认真你就输了</p>
+      <p class="footer-small">本测试不构成任何医学诊断，如果你真的觉得自己疯了……恭喜你，这很正常。</p>
+    </footer>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
